@@ -305,6 +305,20 @@ if game.PlaceId == 3541987450 or game.PlaceId == 5208655184 or game.PlaceId == 1
     local is_gaia = game.PlaceId == 5208655184;
     local is_khei = game.PlaceId == 3541987450 or game.PlaceId == 14341521240;
 
+			local function getMovementState(character: Model?)
+	if not character then return {} end
+	return {
+		sprinting = character:FindFirstChild("Sprinting") ~= nil,
+		climbing = character:FindFirstChild("Climbing") ~= nil
+			or character:FindFirstChild("IsClimbing") ~= nil,
+		climbCooldown = character:FindFirstChild("ClimbCooldown") ~= nil,
+		charging = character:FindFirstChild("Charge") ~= nil,
+		blocking = character:FindFirstChild("Blocking") ~= nil,
+		parryCooldown = character:FindFirstChild("ParryCool") ~= nil,
+		broken = character:FindFirstChild("BREAK") ~= nil,
+		action = character:FindFirstChild("Action") ~= nil,
+	}
+end
     local updatePlayerLabel, getPlayerColor
     local last_area_restore = nil
     local ingredient_folder = nil
