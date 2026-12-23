@@ -24792,26 +24792,36 @@ if game.PlaceId == 3541987450 or game.PlaceId == 5208655184 or game.PlaceId == 1
                 if not (shared and Toggles and Toggles.better_mana and Toggles.better_mana.Value) then return end
                 if not mana_remote then return end
 
-                task.spawn(function()
-                    if not mana_remote or not utility then return end
-
-                    utility:charge_mana()
-                    task.wait(0.1 + ((utility and getPing() or 0) / 900))
-
-                    repeat
-                        task.wait()
-                        if not utility or not mana_remote then return end
-                        local character = plr.Character
-                        if character and not FindFirstChild(character, "Charge") then
-                            utility:charge_mana()
-                            task.wait(0.1 + ((utility and getPing() or 0) / 900))
-                        end
-                    until not uis:IsKeyDown(key_code_g)
-
-                    if utility and mana_remote then
-                        utility:decharge_mana()
-                    end
-                end)
+				                task.spawn(function()
+				    if not mana_remote or not utility then return end
+				
+				    local character = plr.Character
+				    local mana = character and FindFirstChild(character, "Mana")
+				    if mana and mana.Value >= 98 then return end
+				
+				    utility:charge_mana()
+				    task.wait(0.1 + ((utility and getPing() or 0) / 900))
+				
+				    repeat
+				        task.wait()
+				        if not utility or not mana_remote then return end
+				
+				        character = plr.Character
+				        mana = character and FindFirstChild(character, "Mana")
+				        if mana and mana.Value >= 98 then
+				            break
+				        end
+				
+				        if character and not FindFirstChild(character, "Charge") then
+				            utility:charge_mana()
+				            task.wait(0.1 + ((utility and getPing() or 0) / 900))
+				        end
+				    until not uis:IsKeyDown(key_code_g)
+				
+				    if utility and mana_remote then
+				        utility:decharge_mana()
+				    end
+				end)
             end)
         end
 
